@@ -36,7 +36,7 @@ export default function RootLayout({
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-1">{children}</main>
-          <footer className="border-t border-accent-secondary px-5 py-7 text-center text-xs tracking-[0.08em] text-accent-secondary sm:px-8">
+          <footer className="border-t border-accent-secondary px-4 py-5 text-center text-[0.62rem] tracking-[0.16em] text-accent-secondary sm:px-6 sm:py-6 sm:text-[0.68rem] lg:px-8">
             ...watching from the rafters.
           </footer>
         </div>

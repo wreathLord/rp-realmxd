@@ -29,13 +29,16 @@ const threads: Thread[] = [
 
 export default function ForumPage() {
   return (
-    <main className="mx-auto max-w-[1080px] px-5 py-8 sm:px-8 sm:py-10 lg:px-8">
-      <article className="space-y-10">
-        <header className="space-y-5 border-b border-accent-secondary pb-8 sm:pb-10">
-          <h2 className="font-headings text-[2rem] tracking-[0.04em] sm:text-[2.25rem]">
+    <main className="mx-auto max-w-[1080px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      <article className="space-y-8 sm:space-y-10">
+        <header className="space-y-4 border-b border-accent-secondary pb-6 sm:space-y-5 sm:pb-8">
+          <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.64rem]">
+            BULLETIN INDEX
+          </p>
+          <h2 className="font-headings text-[1.72rem] tracking-[0.02em] sm:text-[2rem] lg:text-[2.2rem]">
             Bulletin Board
           </h2>
-          <p className="max-w-[42rem] text-[0.96rem] leading-8 text-accent-secondary">
+          <p className="max-w-[42rem] text-[0.84rem] leading-6 text-accent-secondary sm:text-[0.92rem] sm:leading-7">
             Current calls, event notices, and open invitations circulating
             around the community.
           </p>
@@ -45,19 +48,20 @@ export default function ForumPage() {
           {threads.map((thread) => (
             <li
               key={thread.title}
-              className="flex flex-col justify-between gap-4 border-b border-accent-secondary py-5 md:flex-row md:items-center md:gap-8"
+              className="grid gap-3 border-b border-accent-secondary py-4 sm:py-5 md:grid-cols-[1fr_auto] md:items-center md:gap-6"
             >
               <div className="space-y-1">
-                <h3 className="font-headings text-[1.15rem] tracking-[0.02em]">
+                <p className="font-headings text-[0.56rem] tracking-[0.2em] text-accent-secondary sm:text-[0.6rem]">
+                  THREAD ENTRY
+                </p>
+                <h3 className="font-headings text-[1.02rem] tracking-[0.01em] sm:text-[1.12rem]">
                   {thread.title}
                 </h3>
-                <p className="text-sm leading-7 text-accent-secondary">
-                  Started by {thread.author}
-                </p>
               </div>
-              <p className="shrink-0 text-sm text-accent-secondary">
-                Last Reply: {thread.lastReply}
-              </p>
+              <div className="flex items-center justify-between gap-4 text-[0.72rem] leading-6 text-accent-secondary sm:text-[0.78rem] md:flex-col md:items-end md:justify-center md:text-right">
+                <p>{thread.author}</p>
+                <p>{thread.lastReply}</p>
+              </div>
             </li>
           ))}
         </ul>

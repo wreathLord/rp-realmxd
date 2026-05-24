@@ -193,16 +193,40 @@ type MemberProfilePageProps = {
   }>;
 };
 
-function DetailList({ items }: { items: DetailItem[] }) {
+function DetailList({
+  heading,
+  items,
+}: {
+  heading: string;
+  items: DetailItem[];
+}) {
   return (
-    <ol className="space-y-4 pl-6">
-      {items.map((item) => (
-        <li key={item.term}>
-          <span className="text-accent-primary">{item.term} - </span>
-          <span>{item.description}</span>
-        </li>
-      ))}
-    </ol>
+    <section className="space-y-3">
+      <div className="space-y-2">
+        <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
+          FIELD NOTES
+        </p>
+        <h4 className="font-headings text-[1.18rem] tracking-[0.01em] sm:text-[1.3rem]">
+          {heading}
+        </h4>
+      </div>
+      <ol className="space-y-3">
+        {items.map((item, index) => (
+          <li
+            key={item.term}
+            className="border-l border-accent-secondary pl-4"
+          >
+            <p className="font-headings text-[0.58rem] tracking-[0.18em] text-accent-secondary sm:text-[0.62rem]">
+              {String(index + 1).padStart(2, "0")}
+            </p>
+            <p className="mt-1 text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
+              <span className="text-accent-primary">{item.term} - </span>
+              <span>{item.description}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -217,28 +241,38 @@ export default async function MemberProfilePage({
   }
 
   return (
-    <main className="mx-auto max-w-[1080px] px-5 py-8 sm:px-8 sm:py-10 lg:px-8">
-      <article className="space-y-10">
-        <header className="space-y-6 border-b border-accent-secondary pb-8 sm:pb-10">
-          <h2 className="font-headings text-[2rem] tracking-[0.04em] sm:text-[2.25rem]">
+    <main className="mx-auto max-w-[1080px] px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+      <article className="space-y-10 sm:space-y-12">
+        <header className="space-y-4 border-b border-accent-secondary pb-6 sm:space-y-5 sm:pb-8">
+          <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.64rem]">
+            ARCHIVE DOSSIER
+          </p>
+          <h2 className="font-headings text-[1.72rem] tracking-[0.02em] sm:text-[2rem] lg:text-[2.2rem]">
             Character Profile: {profile.name}
           </h2>
-          <blockquote className="border-l-4 border-accent-secondary pl-5 italic leading-7 text-accent-secondary">
+          <blockquote className="border-l-4 border-accent-secondary pl-4 italic text-[0.8rem] leading-6 text-accent-secondary sm:pl-5 sm:text-[0.88rem] sm:leading-7">
             &gt; {profile.quote}
           </blockquote>
         </header>
 
         <section className="space-y-4">
-          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">Overview</h3>
+          <div className="space-y-2">
+            <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
+              IDENTIFIERS
+            </p>
+            <h3 className="font-headings text-[1.4rem] tracking-[0.01em] sm:text-[1.58rem]">
+              Overview
+            </h3>
+          </div>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
+            <table className="w-full min-w-[20rem] border-collapse">
               <tbody>
                 {profile.overview.map((row) => (
                   <tr key={row.label}>
-                    <th className="w-40 border border-accent-secondary px-4 py-3 text-left align-top font-headings text-sm tracking-[0.08em]">
+                    <th className="w-28 border border-accent-secondary px-3 py-3 text-left align-top font-headings text-[0.68rem] tracking-[0.14em] text-accent-secondary sm:w-40 sm:px-4 sm:text-xs">
                       {row.label}
                     </th>
-                    <td className="border border-accent-secondary px-4 py-3 align-top">
+                    <td className="border border-accent-secondary px-3 py-3 align-top text-[0.8rem] leading-6 sm:px-4 sm:text-[0.88rem] sm:leading-7">
                       {row.value}
                     </td>
                   </tr>
@@ -248,60 +282,67 @@ export default async function MemberProfilePage({
           </div>
         </section>
 
-        <section className="space-y-4">
-          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
-            Personality
-          </h3>
-          <p>{profile.personality}</p>
+        <section className="space-y-4 border-t border-accent-secondary pt-6 sm:pt-8">
+          <div className="space-y-2">
+            <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
+              TEMPERAMENT
+            </p>
+            <h3 className="font-headings text-[1.4rem] tracking-[0.01em] sm:text-[1.58rem]">
+              Personality
+            </h3>
+          </div>
+          <p className="text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
+            {profile.personality}
+          </p>
         </section>
 
-        <section className="space-y-8">
-          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
-            Combat &amp; Attributes
-          </h3>
-          <div className="space-y-4">
-            <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
-              ⚔️ Strengths
-            </h4>
-            <DetailList items={profile.strengths} />
+        <section className="space-y-6 border-t border-accent-secondary pt-6 sm:space-y-8 sm:pt-8">
+          <div className="space-y-2">
+            <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
+              CAPABILITY INDEX
+            </p>
+            <h3 className="font-headings text-[1.4rem] tracking-[0.01em] sm:text-[1.58rem]">
+              Combat &amp; Attributes
+            </h3>
           </div>
-          <div className="space-y-4">
-            <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
-              🩸 Weaknesses
-            </h4>
-            <DetailList items={profile.weaknesses} />
-          </div>
+          <DetailList heading="Strengths" items={profile.strengths} />
+          <DetailList heading="Weaknesses" items={profile.weaknesses} />
         </section>
 
-        <section className="space-y-8">
-          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
-            Skills &amp; Abilities
-          </h3>
-          <div className="space-y-4">
-            <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
-              ✨ Skills (Learned Proficiencies)
-            </h4>
-            <DetailList items={profile.skills} />
+        <section className="space-y-6 border-t border-accent-secondary pt-6 sm:space-y-8 sm:pt-8">
+          <div className="space-y-2">
+            <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
+              PRACTICAL RECORD
+            </p>
+            <h3 className="font-headings text-[1.4rem] tracking-[0.01em] sm:text-[1.58rem]">
+              Skills &amp; Abilities
+            </h3>
           </div>
-          <div className="space-y-4">
-            <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
-              ✦ Abilities (Innate / Supernatural Traits)
-            </h4>
-            <DetailList items={profile.abilities} />
-          </div>
+          <DetailList heading="Skills" items={profile.skills} />
+          <DetailList heading="Abilities" items={profile.abilities} />
         </section>
 
-        <section className="space-y-6">
-          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
-            Lore: The Exile of the Ashen Prince
-          </h3>
-          <div className="space-y-8">
+        <section className="space-y-5 border-t border-accent-secondary pt-6 sm:space-y-6 sm:pt-8">
+          <div className="space-y-2">
+            <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
+              CHRONICLE
+            </p>
+            <h3 className="font-headings text-[1.4rem] tracking-[0.01em] sm:text-[1.58rem]">
+              Lore: The Exile of the Ashen Prince
+            </h3>
+          </div>
+          <div className="space-y-6">
             {profile.lore.map((section) => (
-              <section key={section.title} className="space-y-3">
-                <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
+              <section
+                key={section.title}
+                className="space-y-3 border-l border-accent-secondary pl-4 sm:pl-5"
+              >
+                <h4 className="font-headings text-[1.08rem] tracking-[0.01em] sm:text-[1.2rem]">
                   {section.title}
                 </h4>
-                <p>{section.body}</p>
+                <p className="text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
+                  {section.body}
+                </p>
               </section>
             ))}
           </div>
