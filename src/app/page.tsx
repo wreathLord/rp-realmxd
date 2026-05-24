@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import evarionMap from "./world/evarion-map.jpg";
 
 type ArchiveEntry = {
   href: string;
@@ -54,6 +56,37 @@ export default function Home() {
             dossiers circulating through The Crow RP Wiki.
           </p>
         </header>
+
+        <section className="space-y-6">
+          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">World Atlas</h3>
+          <div className="rounded-sm border border-accent-secondary p-5 sm:p-6">
+            <div className="space-y-4 border-b border-accent-secondary pb-5">
+              <h4 className="font-headings text-[1.4rem] tracking-[0.02em]">
+                Evarion
+              </h4>
+              <p className="max-w-[44rem] text-[0.96rem] leading-8 text-accent-secondary">
+                Primary continental reference for the known world. Use this map
+                as the central spatial anchor for regional lore, routes,
+                climate, and faction positioning.
+              </p>
+            </div>
+            <figure className="mt-5 space-y-4">
+              <div className="overflow-hidden rounded-sm border border-accent-secondary">
+                <Image
+                  src={evarionMap}
+                  alt="Map of Evarion"
+                  className="h-auto w-full"
+                  priority
+                />
+              </div>
+              <figcaption className="text-sm leading-7 text-accent-secondary">
+                Evarion spans fractured coastlines, glacial reaches, volcanic
+                territories, inland deserts, and temperate greenlands divided
+                by rivers, island chains, and unstable political boundaries.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
 
         <section className="space-y-6">
           <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">Foundational Archive</h3>
