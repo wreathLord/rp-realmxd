@@ -217,10 +217,10 @@ export default async function MemberProfilePage({
   }
 
   return (
-    <main className="mx-auto max-w-5xl p-8">
+    <main className="mx-auto max-w-[1080px] px-5 py-8 sm:px-8 sm:py-10 lg:px-8">
       <article className="space-y-10">
-        <header className="space-y-6 border-b border-accent-secondary pb-8">
-          <h2 className="font-headings text-2xl tracking-[0.08em] md:text-3xl">
+        <header className="space-y-6 border-b border-accent-secondary pb-8 sm:pb-10">
+          <h2 className="font-headings text-[2rem] tracking-[0.04em] sm:text-[2.25rem]">
             Character Profile: {profile.name}
           </h2>
           <blockquote className="border-l-4 border-accent-secondary pl-5 italic leading-7 text-accent-secondary">
@@ -229,7 +229,7 @@ export default async function MemberProfilePage({
         </header>
 
         <section className="space-y-4">
-          <h3 className="font-headings text-xl tracking-[0.08em]">Overview</h3>
+          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">Overview</h3>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <tbody>
@@ -249,24 +249,24 @@ export default async function MemberProfilePage({
         </section>
 
         <section className="space-y-4">
-          <h3 className="font-headings text-xl tracking-[0.08em]">
+          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
             Personality
           </h3>
           <p>{profile.personality}</p>
         </section>
 
         <section className="space-y-8">
-          <h3 className="font-headings text-xl tracking-[0.08em]">
+          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
             Combat &amp; Attributes
           </h3>
           <div className="space-y-4">
-            <h4 className="font-headings text-lg tracking-[0.06em]">
+            <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
               ⚔️ Strengths
             </h4>
             <DetailList items={profile.strengths} />
           </div>
           <div className="space-y-4">
-            <h4 className="font-headings text-lg tracking-[0.06em]">
+            <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
               🩸 Weaknesses
             </h4>
             <DetailList items={profile.weaknesses} />
@@ -274,31 +274,31 @@ export default async function MemberProfilePage({
         </section>
 
         <section className="space-y-8">
-          <h3 className="font-headings text-xl tracking-[0.08em]">
+          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
             Skills &amp; Abilities
           </h3>
           <div className="space-y-4">
-            <h4 className="font-headings text-lg tracking-[0.06em]">
-              🎲 Skills (Learned Proficiencies)
+            <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
+              ✨ Skills (Learned Proficiencies)
             </h4>
             <DetailList items={profile.skills} />
           </div>
           <div className="space-y-4">
-            <h4 className="font-headings text-lg tracking-[0.06em]">
-              ✨ Abilities (Innate / Supernatural Traits)
+            <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
+              ✦ Abilities (Innate / Supernatural Traits)
             </h4>
             <DetailList items={profile.abilities} />
           </div>
         </section>
 
         <section className="space-y-6">
-          <h3 className="font-headings text-xl tracking-[0.08em]">
+          <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
             Lore: The Exile of the Ashen Prince
           </h3>
           <div className="space-y-8">
             {profile.lore.map((section) => (
               <section key={section.title} className="space-y-3">
-                <h4 className="font-headings text-lg tracking-[0.06em]">
+                <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
                   {section.title}
                 </h4>
                 <p>{section.body}</p>

@@ -18,15 +18,16 @@
   *,
   *::before,
   *::after {
-    border-color: var(--color-accent-secondary);
     box-sizing: border-box;
+    border-color: var(--color-accent-secondary);
   }
 
   body {
     background-color: var(--color-bg-base);
     color: var(--color-text-primary);
     font-family: var(--font-body);
-    line-height: 1.6;
+    font-size: 0.95rem;
+    line-height: 1.72;
   }
 
   h1,
@@ -42,6 +43,11 @@
 
   a {
     text-decoration: none;
+  }
+
+  p,
+  li {
+    max-width: 72ch;
   }
 
   ::selection {

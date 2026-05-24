@@ -6,10 +6,10 @@ const tocItems = [
 
 export default function RulebookPage() {
   return (
-    <main className="mx-auto max-w-7xl p-8">
-      <div className="flex flex-col gap-12 md:flex-row">
-        <aside className="h-fit w-full space-y-4 md:sticky md:top-24 md:w-1/4">
-          <h2 className="font-headings text-2xl tracking-[0.08em] md:text-3xl">
+    <main className="mx-auto max-w-[1160px] px-5 py-8 sm:px-8 sm:py-10 lg:px-8">
+      <div className="flex flex-col gap-10 lg:flex-row lg:gap-12">
+        <aside className="h-fit w-full space-y-4 lg:sticky lg:top-24 lg:w-[24%]">
+          <h2 className="font-headings text-[2rem] tracking-[0.04em] sm:text-[2.25rem]">
             Server Rulebook
           </h2>
           <div className="rounded-sm border border-accent-secondary p-6">
@@ -28,12 +28,12 @@ export default function RulebookPage() {
           </div>
         </aside>
 
-        <article className="w-full space-y-10 md:w-3/4">
+        <article className="w-full space-y-10 lg:w-[76%]">
           <section
             id="general-conduct"
             className="space-y-4 border-b border-accent-secondary pb-8"
           >
-            <h3 className="font-headings text-xl tracking-[0.08em]">
+            <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
               I. General Conduct
             </h3>
             <p>
@@ -53,7 +53,7 @@ export default function RulebookPage() {
             id="posting-expectations"
             className="space-y-4 border-b border-accent-secondary pb-8"
           >
-            <h3 className="font-headings text-xl tracking-[0.08em]">
+            <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
               II. Posting Expectations
             </h3>
             <p>
@@ -69,7 +69,7 @@ export default function RulebookPage() {
           </section>
 
           <section id="combat-mechanics" className="space-y-4">
-            <h3 className="font-headings text-xl tracking-[0.08em]">
+            <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
               III. Combat Mechanics
             </h3>
             <p>

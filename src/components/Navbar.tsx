@@ -30,15 +30,15 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-accent-secondary bg-bg-base">
       <nav
         aria-label="Primary"
-        className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-6 py-5 md:px-8"
+        className="mx-auto flex w-full max-w-[1080px] flex-col items-start gap-4 px-5 py-4 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6 lg:px-8"
       >
         <Link
           href="/"
-          className="font-headings text-base tracking-[0.22em] text-accent-primary md:text-lg"
+          className="font-headings text-sm tracking-[0.28em] text-accent-primary sm:text-base"
         >
           THE CROW . WIKI
         </Link>
-        <ul className="flex flex-wrap items-center justify-end gap-x-6 gap-y-2">
+        <ul className="flex w-full flex-wrap items-center gap-x-5 gap-y-2 md:w-auto md:justify-end lg:gap-x-8">
           {navLinks.map((link) => {
             const active = isActivePath(pathname, link.href);
 
@@ -46,7 +46,7 @@ export function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`font-headings text-xs tracking-[0.2em] ${
+                  className={`font-headings text-[0.68rem] tracking-[0.24em] transition-colors ${
                     active ? "text-accent-primary" : "text-text-primary"
                   }`}
                 >

@@ -29,13 +29,13 @@ const threads: Thread[] = [
 
 export default function ForumPage() {
   return (
-    <main className="mx-auto max-w-5xl p-8">
-      <article className="space-y-8">
-        <header className="space-y-4 border-b border-accent-secondary pb-8">
-          <h2 className="font-headings text-2xl tracking-[0.08em] md:text-3xl">
+    <main className="mx-auto max-w-[1080px] px-5 py-8 sm:px-8 sm:py-10 lg:px-8">
+      <article className="space-y-10">
+        <header className="space-y-5 border-b border-accent-secondary pb-8 sm:pb-10">
+          <h2 className="font-headings text-[2rem] tracking-[0.04em] sm:text-[2.25rem]">
             Bulletin Board
           </h2>
-          <p className="max-w-3xl text-accent-secondary">
+          <p className="max-w-[42rem] text-[0.96rem] leading-8 text-accent-secondary">
             Current calls, event notices, and open invitations circulating
             around the community.
           </p>
@@ -45,17 +45,17 @@ export default function ForumPage() {
           {threads.map((thread) => (
             <li
               key={thread.title}
-              className="flex flex-col justify-between gap-4 border-b border-accent-secondary py-4 md:flex-row md:items-center"
+              className="flex flex-col justify-between gap-4 border-b border-accent-secondary py-5 md:flex-row md:items-center md:gap-8"
             >
               <div className="space-y-1">
-                <h3 className="font-headings text-base tracking-[0.04em]">
+                <h3 className="font-headings text-[1.15rem] tracking-[0.02em]">
                   {thread.title}
                 </h3>
-                <p className="text-sm text-accent-secondary">
+                <p className="text-sm leading-7 text-accent-secondary">
                   Started by {thread.author}
                 </p>
               </div>
-              <p className="text-sm text-accent-secondary">
+              <p className="shrink-0 text-sm text-accent-secondary">
                 Last Reply: {thread.lastReply}
               </p>
             </li>

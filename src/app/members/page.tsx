@@ -13,7 +13,7 @@ type MemberCategory = {
 
 const categories: MemberCategory[] = [
   {
-    title: "✨ Angels",
+    title: "\u2728 Angels",
     members: [
       {
         name: "Arsa Magustine",
@@ -33,7 +33,7 @@ const categories: MemberCategory[] = [
     ],
   },
   {
-    title: "🐲 Dragons",
+    title: "\u{1F432} Dragons",
     members: [
       {
         name: "Ignis Marrow",
@@ -53,7 +53,7 @@ const categories: MemberCategory[] = [
     ],
   },
   {
-    title: "👤 Followers",
+    title: "\u{1F464} Followers",
     members: [
       {
         name: "Mira Fen",
@@ -76,13 +76,13 @@ const categories: MemberCategory[] = [
 
 export default function MembersPage() {
   return (
-    <main className="mx-auto max-w-5xl p-8">
-      <article className="space-y-10">
-        <header className="space-y-4 border-b border-accent-secondary pb-8">
-          <h2 className="font-headings text-2xl tracking-[0.08em] md:text-3xl">
+    <main className="mx-auto max-w-[1080px] px-5 py-8 sm:px-8 sm:py-10 lg:px-8">
+      <article className="space-y-12">
+        <header className="space-y-5 border-b border-accent-secondary pb-8 sm:pb-10">
+          <h2 className="font-headings text-[2rem] tracking-[0.04em] sm:text-[2.25rem]">
             Character Registry
           </h2>
-          <p className="max-w-3xl text-accent-secondary">
+          <p className="max-w-[42rem] text-[0.96rem] leading-8 text-accent-secondary">
             A growing index of principal figures, faction-aligned players, and
             recurring names in circulation across the setting.
           </p>
@@ -90,24 +90,24 @@ export default function MembersPage() {
 
         {categories.map((category) => (
           <section key={category.title} className="space-y-6">
-            <h3 className="font-headings text-xl tracking-[0.08em]">
+            <h3 className="font-headings text-[1.7rem] tracking-[0.02em]">
               {category.title}
             </h3>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {category.members.map((member) => (
                 <article
                   key={member.slug}
-                  className="flex flex-col justify-between gap-4 rounded-sm border border-accent-secondary p-4"
+                  className="flex min-h-[13rem] flex-col justify-between gap-5 rounded-sm border border-accent-secondary p-5"
                 >
                   <div className="space-y-2">
-                    <h4 className="font-headings text-lg tracking-[0.04em]">
+                    <h4 className="font-headings text-[1.35rem] tracking-[0.02em]">
                       {member.name}
                     </h4>
-                    <p>{member.descriptor}</p>
+                    <p className="text-[0.96rem] leading-8">{member.descriptor}</p>
                   </div>
                   <Link
                     href={`/members/${member.slug}`}
-                    className="font-headings text-sm tracking-[0.08em] text-accent-primary"
+                    className="font-headings text-xs tracking-[0.14em] text-accent-primary"
                   >
                     View Profile -&gt;
                   </Link>
