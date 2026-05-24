@@ -9,15 +9,15 @@ type NavLink = {
 };
 
 const navLinks: NavLink[] = [
-  { href: "/", label: "WORLD" },
+  { href: "/world", label: "WORLD" },
   { href: "/members", label: "MEMBERS" },
   { href: "/rulebook", label: "RULEBOOK" },
   { href: "/forum", label: "FORUM" },
 ];
 
 function isActivePath(pathname: string, href: string) {
-  if (href === "/") {
-    return pathname === "/";
+  if (href === "/world") {
+    return pathname === "/" || pathname.startsWith("/world");
   }
 
   return pathname === href || pathname.startsWith(`${href}/`);
