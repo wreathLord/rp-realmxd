@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 type ThreeColumnRow = {
   col1: string;
   col2: string;
@@ -424,6 +426,29 @@ export default function MagicSystemPage() {
             most unique magic in the world sits at the intersection of personal
             resonance and high Prism. It has no counterspell in any existing
             grimoire because no grimoire anticipated it.
+          </p>
+        </section>
+
+        <section className="space-y-5 border-t border-accent-secondary pt-6 sm:pt-8">
+          <SectionHeading id="combat-application">Combat Application</SectionHeading>
+          <p>
+            The material above governs doctrine: how casting works, what fuels
+            it, where its consequences emerge, and what conceptual limits define
+            a mage. It is not the full turn-by-turn combat reference.
+          </p>
+          <p>
+            For practical battle resolution, including resources, attack and
+            defense charts, spell scaling, rune resistance, armor, status
+            effects, enemy scaling, and quick-turn sequencing, consult the
+            Arcflow Combat System field manual.
+          </p>
+          <p>
+            <Link
+              href="/world/arcflow-combat"
+              className="font-headings text-[0.64rem] tracking-[0.18em] text-accent-primary sm:text-[0.68rem]"
+            >
+              OPEN ARCFLOW COMBAT SYSTEM -&gt;
+            </Link>
           </p>
         </section>
       </article>

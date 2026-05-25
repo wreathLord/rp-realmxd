@@ -18,6 +18,13 @@ const foundationalEntries: ArchiveEntry[] = [
     note: "Systems primer",
   },
   {
+    href: "/world/arcflow-combat",
+    title: "Arcflow Combat System",
+    description:
+      "Turn flow, attack and defense resolution, spell scaling, rune resistance, armor, status effects, and encounter scaling.",
+    note: "Field manual",
+  },
+  {
     href: "/world/runic-vagrants",
     title: "Runic Vagrants",
     description:
@@ -77,8 +84,9 @@ export default function Home() {
             World Lore &amp; Cosmology
           </h2>
           <p className="max-w-[42rem] text-[0.84rem] leading-6 text-accent-secondary sm:text-[0.92rem] sm:leading-7">
-            A working archive for cosmology, magical doctrine, and class
-            dossiers circulating through The Crow RP Wiki.
+            A working archive for cosmology, magical doctrine, combat
+            resolution, and class dossiers circulating through The Crow RP
+            Wiki.
           </p>
         </header>
 
@@ -134,10 +142,10 @@ export default function Home() {
           </div>
           <p className="max-w-[44rem] text-[0.84rem] leading-6 sm:text-[0.9rem] sm:leading-7">
             Begin here for the doctrine-level material that governs how magic
-            works, where its costs come from, and why certain classes sit
-            outside conventional mage hierarchies.
+            works, where its costs come from, how combat resolves, and why
+            certain classes sit outside conventional mage hierarchies.
           </p>
-          <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:gap-5">
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2 lg:gap-5">
             {foundationalEntries.map((entry) => (
               <EntryCard key={entry.href} entry={entry} />
             ))}

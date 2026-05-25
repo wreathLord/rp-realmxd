@@ -1,7 +1,8 @@
 const tocItems = [
-  { href: "#general-conduct", label: "I. General Conduct" },
+  { href: "#general-rules", label: "I. General Rules" },
   { href: "#posting-expectations", label: "II. Posting Expectations" },
-  { href: "#combat-mechanics", label: "III. Combat Mechanics" },
+  { href: "#combat-conduct", label: "III. Combat Conduct" },
+  { href: "#admin-authority", label: "IV. Admin Authority" },
 ] as const;
 
 export default function RulebookPage() {
@@ -38,32 +39,53 @@ export default function RulebookPage() {
 
         <article className="w-full space-y-8 sm:space-y-10 lg:w-[76%]">
           <section
-            id="general-conduct"
+            id="general-rules"
             className="space-y-4 border-t border-accent-secondary pt-6 sm:pt-8"
           >
             <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
               FOUNDATION
             </p>
             <h3 className="font-headings text-[1.4rem] tracking-[0.01em] sm:text-[1.6rem]">
-              I. General Conduct
+              I. General Rules
             </h3>
-            <p className="text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
-              Treat every out-of-character interaction as part of the shared
-              infrastructure of the server. Courtesy is not ornamental here; it
-              is what allows heavy themes, ambitious plotting, and long-form
-              collaboration to remain sustainable.
-            </p>
-            <ul className="space-y-3">
-              <li className="border-l border-accent-secondary pl-4 text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
-                Respect player boundaries and ask before escalating tone.
-              </li>
-              <li className="border-l border-accent-secondary pl-4 text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
-                Separate in-character hostility from out-of-character conduct.
-              </li>
-              <li className="border-l border-accent-secondary pl-4 text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
-                Do not weaponize lore knowledge against players.
-              </li>
-            </ul>
+            <div className="space-y-5">
+              <div className="space-y-2 border-l border-accent-secondary pl-4">
+                <p className="text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
+                  <span className="text-accent-primary">1. Treat everyone with respect.</span>
+                  {" "}Members and admins alike. Harassment, discrimination, bullying, and personal attacks of any kind will not be tolerated.
+                </p>
+                <p className="text-[0.78rem] leading-6 text-accent-secondary sm:text-[0.84rem]">
+                  Consequence: Permanent ban.
+                </p>
+              </div>
+              <div className="space-y-2 border-l border-accent-secondary pl-4">
+                <p className="text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
+                  <span className="text-accent-primary">2. Keep it civil.</span>
+                  {" "}Heated arguments and unnecessary drama disrupt the community. Disagree respectfully or step away.
+                </p>
+                <p className="text-[0.78rem] leading-6 text-accent-secondary sm:text-[0.84rem]">
+                  Consequence: Account restriction.
+                </p>
+              </div>
+              <div className="space-y-2 border-l border-accent-secondary pl-4">
+                <p className="text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
+                  <span className="text-accent-primary">3. No spam or flooding.</span>
+                  {" "}Post relevant content only. Repeated low-effort posts, chain messages, and off-topic dumps will be removed without warning.
+                </p>
+              </div>
+              <div className="space-y-2 border-l border-accent-secondary pl-4">
+                <p className="text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
+                  <span className="text-accent-primary">4. Mind your language.</span>
+                  {" "}Keep posts and comments appropriate for the space. This is a shared community - conduct yourself accordingly.
+                </p>
+              </div>
+              <div className="space-y-2 border-l border-accent-secondary pl-4">
+                <p className="text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
+                  <span className="text-accent-primary">5. No misinformation or harmful content.</span>
+                  {" "}Fake news, deliberate misinformation, and content designed to harm or mislead others are strictly prohibited.
+                </p>
+              </div>
+            </div>
           </section>
 
           <section
@@ -95,14 +117,14 @@ export default function RulebookPage() {
           </section>
 
           <section
-            id="combat-mechanics"
+            id="combat-conduct"
             className="space-y-4 border-t border-accent-secondary pt-6 sm:pt-8"
           >
             <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
               RESOLUTION
             </p>
             <h3 className="font-headings text-[1.4rem] tracking-[0.01em] sm:text-[1.6rem]">
-              III. Combat Mechanics
+              III. Combat Conduct
             </h3>
             <p className="text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
               Combat is collaborative adjudication, not unilateral victory
@@ -121,6 +143,32 @@ export default function RulebookPage() {
                 Escalated conflict may be paused for staff review if disputed.
               </li>
             </ul>
+            <p className="text-[0.78rem] leading-6 text-accent-secondary sm:text-[0.84rem]">
+              For numerical battle resolution, see Arcflow Combat System in the
+              WORLD archive.
+            </p>
+          </section>
+
+          <section
+            id="admin-authority"
+            className="space-y-4 border-t border-accent-secondary pt-6 sm:pt-8"
+          >
+            <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
+              ENFORCEMENT
+            </p>
+            <h3 className="font-headings text-[1.4rem] tracking-[0.01em] sm:text-[1.6rem]">
+              IV. Admin Authority
+            </h3>
+            <div className="space-y-2 border-l border-accent-secondary pl-4">
+              <p className="text-[0.82rem] leading-6 sm:text-[0.88rem] sm:leading-7">
+                <span className="text-accent-primary">6. Admin authority is final.</span>
+                {" "}Admins reserve the right to remove posts, restrict accounts, or remove members who violate these rules - at their discretion, without requiring prior warning.
+              </p>
+            </div>
+            <blockquote className="border-l-4 border-accent-secondary pl-4 italic text-[0.8rem] leading-6 text-accent-secondary sm:pl-5 sm:text-[0.88rem] sm:leading-7">
+              These rules exist to keep this space worth being in. Violations
+              are not negotiated.
+            </blockquote>
           </section>
         </article>
       </div>
