@@ -25,11 +25,31 @@ const foundationalEntries: ArchiveEntry[] = [
     note: "Field manual",
   },
   {
+    href: "/world/statistics",
+    title: "Statistic System",
+    description:
+      "Core character statistics, experience conversion, sub-type speed handling, and the mechanical role of Mana outside standard spellcasting.",
+    note: "Mechanics dossier",
+  },
+];
+
+const dossierEntries: ArchiveEntry[] = [
+  {
     href: "/world/runic-vagrants",
     title: "Runic Vagrants",
     description:
       "A class dossier on ancient Words, conceptual depth, compound runes, resistance through mana capacity, and why the class is feared by anyone who understands it.",
     note: "Class dossier",
+  },
+];
+
+const peopleEntries: ArchiveEntry[] = [
+  {
+    href: "/world/races",
+    title: "Playable Races — Elves",
+    description:
+      "Working race reference covering High Elves, Wood Elves, and Dark Elves as the first published peoples index inside the archive.",
+    note: "Playable peoples",
   },
 ];
 
@@ -85,8 +105,8 @@ export default function Home() {
           </h2>
           <p className="max-w-[42rem] text-[0.84rem] leading-6 text-accent-secondary sm:text-[0.92rem] sm:leading-7">
             A working archive for cosmology, magical doctrine, combat
-            resolution, and class dossiers circulating through The Crow RP
-            Wiki.
+            resolution, playable peoples, and class dossiers circulating
+            through The Crow RP Wiki.
           </p>
         </header>
 
@@ -134,7 +154,7 @@ export default function Home() {
         <section className="space-y-4 sm:space-y-5">
           <div className="space-y-2 border-t border-accent-secondary pt-6 sm:pt-8">
             <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
-              DOCTRINE FILES
+              FOUNDATIONAL SYSTEMS
             </p>
             <h3 className="font-headings text-[1.42rem] tracking-[0.01em] sm:text-[1.62rem]">
               Foundational Archive
@@ -142,11 +162,51 @@ export default function Home() {
           </div>
           <p className="max-w-[44rem] text-[0.84rem] leading-6 sm:text-[0.9rem] sm:leading-7">
             Begin here for the doctrine-level material that governs how magic
-            works, where its costs come from, how combat resolves, and why
-            certain classes sit outside conventional mage hierarchies.
+            works, where its costs come from, how combat resolves, and how
+            characters are measured inside the system.
           </p>
           <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2 lg:gap-5">
             {foundationalEntries.map((entry) => (
+              <EntryCard key={entry.href} entry={entry} />
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-4 sm:space-y-5">
+          <div className="space-y-2 border-t border-accent-secondary pt-6 sm:pt-8">
+            <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
+              PLAYABLE PEOPLES
+            </p>
+            <h3 className="font-headings text-[1.42rem] tracking-[0.01em] sm:text-[1.62rem]">
+              Peoples Index
+            </h3>
+          </div>
+          <p className="max-w-[44rem] text-[0.84rem] leading-6 sm:text-[0.9rem] sm:leading-7">
+            Working taxonomy for playable peoples, beginning with the current
+            Elven reference and structured to expand as the archive grows.
+          </p>
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:max-w-[34rem] lg:gap-5">
+            {peopleEntries.map((entry) => (
+              <EntryCard key={entry.href} entry={entry} />
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-4 sm:space-y-5">
+          <div className="space-y-2 border-t border-accent-secondary pt-6 sm:pt-8">
+            <p className="font-headings text-[0.58rem] tracking-[0.22em] text-accent-secondary sm:text-[0.62rem]">
+              CLASS DOSSIERS
+            </p>
+            <h3 className="font-headings text-[1.42rem] tracking-[0.01em] sm:text-[1.62rem]">
+              Specialized Entries
+            </h3>
+          </div>
+          <p className="max-w-[44rem] text-[0.84rem] leading-6 sm:text-[0.9rem] sm:leading-7">
+            Focused mechanical dossiers for disciplines that require their own
+            internal logic rather than a brief taxonomy note.
+          </p>
+          <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:max-w-[34rem] lg:gap-5">
+            {dossierEntries.map((entry) => (
               <EntryCard key={entry.href} entry={entry} />
             ))}
           </div>
